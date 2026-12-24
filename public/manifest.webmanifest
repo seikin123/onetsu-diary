@@ -1,0 +1,26 @@
+{
+  "name": "発熱記録（仮）",
+  "short_name": "発熱記録",
+  "lang": "ja",
+  "display": "standalone",
+  "start_url": ".",
+  "background_color": "#f3f5f4",
+  "theme_color": "#0d6f68",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

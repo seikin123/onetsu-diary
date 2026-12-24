@@ -1,0 +1,708 @@
+/* 色と大きさの変数。画面だけの見た目（chart.css、sheet.css）も、この変数を使う */
+:root {
+  --c-bg: #f3f5f4;
+  --c-surface: #ffffff;
+  --c-ink: #1b2a31;
+  --c-muted: #586970;
+  --c-line: #d3dbda;
+  --c-accent: #0d6f68;
+  --c-on-accent: #ffffff;
+  --c-danger: #c5362b;
+  --c-soft: #eef3f2;
+  --radius: 10px;
+  --tap: 44px;
+  --font: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ── アプリの枠 ───────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--c-bg);
+}
+
+.app-main {
+  flex: 1;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 24px;
+}
+
+.empty {
+  padding: 32px 8px;
+  color: var(--c-muted);
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── ボタン ──────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 6px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.btn-primary {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 600;
+}
+
+.btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--c-accent);
+}
+
+.btn-danger {
+  border-color: var(--c-danger);
+  color: var(--c-danger);
+}
+
+.btn-danger-text {
+  color: var(--c-danger);
+}
+
+.btn-large {
+  min-height: 52px;
+  font-size: 18px;
+}
+
+/* 切り替え（どれか 1 つを選ぶ）。選ばれているボタンに aria-pressed="true" を付ける */
+.seg {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.seg > button {
+  min-width: 64px;
+  min-height: var(--tap);
+  padding: 6px 14px;
+  border: 0;
+  border-left: 1px solid var(--c-line);
+  background: transparent;
+}
+
+.seg > button:first-child {
+  border-left: 0;
+}
+
+.seg > button[aria-pressed='true'] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 600;
+}
+
+/* 欄の中に置く切り替えは、横いっぱいに広げない */
+.field > .seg {
+  align-self: flex-start;
+}
+
+/* ── 知らせ（誤りの文、結果、B1 の帯） ─────── */
+
+.alert,
+.info {
+  padding: 8px 12px;
+  border: 1px solid var(--c-danger);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-danger);
+  font-size: 14px;
+}
+
+.info {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.alert-top {
+  margin: 8px 16px 0;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-soft);
+  font-size: 14px;
+}
+
+/* ── 子どもの切り替え、下のタブ ─────────── */
+
+.child-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px 0;
+}
+
+.child-tab {
+  flex: 0 1 auto;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 6px 14px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.child-tab[aria-pressed='true'] {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 600;
+}
+
+.child-tab-add {
+  flex: 0 0 var(--tap);
+  padding: 0;
+  color: var(--c-accent);
+}
+
+.tab-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.tab {
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: transparent;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.tab[aria-current='page'] {
+  border-top-color: var(--c-accent);
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+/* ── S0 はじめての案内、S5 設定 ─────────── */
+
+.app-title {
+  font-size: 22px;
+}
+
+.lead {
+  font-size: 17px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.card-title {
+  font-size: 15px;
+  color: var(--c-muted);
+}
+
+.card-help,
+.about {
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 15px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.card summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--c-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.card summary::-webkit-details-marker {
+  display: none;
+}
+
+.card summary::after {
+  margin-left: auto;
+  color: var(--c-muted);
+  content: '›';
+}
+
+.card details[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.child-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.child-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.child-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.child-row .btn {
+  flex: none;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.add-child {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.add-child-rest {
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.transfer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── S1 入力 ────────────────────────────── */
+
+.time-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-now {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--c-soft);
+  color: var(--c-accent);
+  font-size: 13px;
+}
+
+.temp-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.temp-line {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.temp-display {
+  min-width: 3.2em;
+  font-size: 52px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.temp-unit {
+  color: var(--c-muted);
+  font-size: 22px;
+}
+
+.temp-hint {
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key {
+  min-height: 60px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.key:active {
+  background: var(--c-soft);
+}
+
+.key-quiet {
+  background: transparent;
+  color: var(--c-muted);
+}
+
+.input-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.last-record {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px 4px;
+  border-radius: var(--radius);
+  background: var(--c-soft);
+}
+
+.last-record-text {
+  overflow-wrap: anywhere;
+}
+
+.last-record-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* ── S2 記録 ────────────────────────────── */
+
+.day-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day-heading {
+  color: var(--c-muted);
+  font-size: 15px;
+}
+
+.record-list {
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.record-list > li + li {
+  border-top: 1px solid var(--c-line);
+}
+
+.record-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.record-time {
+  flex: none;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.record-temp {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-symptom {
+  padding: 0 8px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.record-memo {
+  overflow-wrap: anywhere;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.record-chevron {
+  flex: none;
+  color: var(--c-muted);
+}
+
+/* ── 小窓（M1〜M4）と確かめの窓 ─────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(27 42 49 / 0.45);
+}
+
+.overlay-center {
+  align-items: center;
+  padding: 16px;
+}
+
+.bottom-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px 16px 0 0;
+  background: var(--c-surface);
+}
+
+.bottom-sheet:focus {
+  outline: none;
+}
+
+.overlay-center .bottom-sheet {
+  max-width: 400px;
+  padding-bottom: 16px;
+  border-radius: 16px;
+}
+
+.bottom-sheet-title {
+  font-size: 17px;
+}
+
+.bottom-sheet-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirm-message {
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  font-size: 16px;
+}
+
+.temp-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.temp-field .input {
+  max-width: 7em;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.text-count {
+  flex: none;
+  color: var(--c-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: var(--tap);
+  padding: 6px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 600;
+}

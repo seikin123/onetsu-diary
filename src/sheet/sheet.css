@@ -1,0 +1,93 @@
+/* S4 1 枚の、画面での見た目と印刷。1 枚の絵そのもの（SheetSvg）の色や線は SVG の属性で書いてある */
+
+.sheet-period {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.sheet-period small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+/* 見本。印刷される 1 枚を、そのまま縮めたもの */
+.sheet-preview {
+  background: #ffffff;
+  border: 1px solid var(--c-line);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+}
+
+.sheet-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sheet-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.sheet-actions .btn {
+  width: 100%;
+  min-height: var(--tap);
+}
+
+.sheet-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--c-muted);
+}
+
+.sheet-error {
+  margin: 0;
+  color: var(--c-danger);
+}
+
+/* ---- 印刷。A4、縦置き、1 枚。1 枚の絵だけを出す ---- */
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* アプリの外枠の、幅の上限・高さの下限・余白を外す（高さの下限が残ると、白い 2 ページ目が出る） */
+  .app {
+    display: block !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .sheet-screen {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 1 枚の絵は紙の幅いっぱい（幅 100% は上の指定のまま）。A4 と同じ比なので、高さは 1 ページに収まる */
+  .sheet-preview {
+    border: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

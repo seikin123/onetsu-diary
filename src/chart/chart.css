@@ -1,0 +1,107 @@
+/* S3 グラフの見た目。色は styles.css の変数を使う。熱の高さで色を変えない */
+
+/* 3 日／7 日の切り替えは、幅いっぱいに半分ずつ */
+.chart-screen .seg {
+  display: flex;
+}
+
+.chart-screen .seg > button {
+  flex: 1;
+}
+
+.chart-frame {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: 8px 4px 4px;
+}
+
+.chart-frame .empty {
+  margin: 0;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+.chart-grid line {
+  stroke: var(--c-line);
+  stroke-width: 1;
+}
+
+.chart-axis line {
+  stroke: var(--c-muted);
+  stroke-width: 1;
+}
+
+.chart-med line {
+  stroke: var(--c-ink);
+  stroke-width: 1.6;
+}
+
+.chart-med path {
+  fill: var(--c-ink);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart-points circle {
+  fill: var(--c-accent);
+  stroke: var(--c-surface);
+  stroke-width: 1.2;
+}
+
+.chart-y-labels text,
+.chart-x-labels text {
+  fill: var(--c-muted);
+}
+
+.chart-x-labels .chart-day-label {
+  fill: var(--c-ink);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--c-muted);
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chart-legend-mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.chart-legend-mark circle {
+  fill: var(--c-accent);
+}
+
+.chart-legend-mark line {
+  stroke: var(--c-ink);
+  stroke-width: 1.6;
+}
+
+.chart-legend-mark path {
+  fill: var(--c-ink);
+}
