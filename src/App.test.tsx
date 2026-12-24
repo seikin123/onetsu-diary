@@ -10,6 +10,7 @@ import {
   EB_BROKEN_DATA,
   EC_CHANGED_ELSEWHERE,
   I3_NO_RECORDS,
+  N5,
   NOTES,
   TEMP_EMPTY_DISPLAY,
 } from './domain/messages';
@@ -107,12 +108,20 @@ describe('App（はじめての案内 S0）', () => {
     }).toEqual({ startButton: null, digitKeys: DIGITS, currentTabs: ['入力'] });
   });
 
-  it('はじめての案内には、注意書き 4 点が全部出る', () => {
+  it('はじめての案内には、注意書き 5 点が全部出る', () => {
     render(<App />);
 
     const shown = document.body.textContent ?? '';
 
     expect(NOTES.filter((note) => !shown.includes(note))).toEqual([]);
+  });
+
+  it('はじめての案内に、開いたことを公開先に送る知らせ（N5）が出る', () => {
+    render(<App />);
+
+    const shown = document.body.textContent ?? '';
+
+    expect(shown).toContain(N5);
   });
 });
 

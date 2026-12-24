@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
-    // modulepreload の補い（中で fetch を使う）を入れない。外への通信をしないと言えるよう、出来上がりに fetch( を残さない
+    // modulepreload の補い（中で fetch を使う）を入れない。アプリ自身のコードは通信しないと言えるよう、出来上がりに fetch( を残さない（公開のビルドで読み込む計測のスクリプトは別。src/analytics.ts）
     modulePreload: { polyfill: false },
   },
   test: {

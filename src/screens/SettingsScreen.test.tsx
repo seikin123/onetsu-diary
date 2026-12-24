@@ -8,6 +8,7 @@ import {
   E7_BAD_FILE,
   E8_NEWER_FILE,
   E9_TOO_MANY_CHILDREN,
+  N5,
   NOTES,
   c2DeleteChild,
   i2Imported,
@@ -68,12 +69,28 @@ async function importFile(user: UserEvent, parts: BlobPart[]): Promise<void> {
 }
 
 describe('設定の画面（注意書き F5-07）', () => {
-  it('注意書き 4 点が全部ある', async () => {
+  it('注意書き 5 点が全部ある', async () => {
     await openSettings(makeData([taro]));
 
     const shown = document.body.textContent ?? '';
 
     expect(NOTES.filter((note) => !shown.includes(note))).toEqual([]);
+  });
+
+  it('開いたことを公開先に送る知らせ（N5）がある', async () => {
+    await openSettings(makeData([taro]));
+
+    const shown = document.body.textContent ?? '';
+
+    expect(shown).toContain(N5);
+  });
+
+  it('注意書きを開く見出しは「5 つの注意を読む」', async () => {
+    await openSettings(makeData([taro]));
+
+    const summary = document.querySelector('ul.notes')?.closest('details')?.querySelector('summary');
+
+    expect(summary?.textContent).toBe('5 つの注意を読む');
   });
 });
 

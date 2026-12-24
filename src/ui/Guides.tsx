@@ -1,6 +1,6 @@
 import { NOTES } from '../domain/messages';
 
-/** 注意書き 4 点（N1〜N4）。はじめての案内と設定に、省かずに出す */
+/** 注意書き 5 点（N1〜N5）。はじめての案内と設定に、省かずに出す */
 export function NotesList() {
   return (
     <ul className="notes">

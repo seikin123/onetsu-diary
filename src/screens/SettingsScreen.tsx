@@ -193,7 +193,7 @@ export function SettingsScreen({ app, notice, onNotice }: SettingsScreenProps) {
       <section className="card">
         <h2 className="card-title">使う前に（注意書き）</h2>
         <details>
-          <summary>4 つの注意を読む</summary>
+          <summary>5 つの注意を読む</summary>
           <NotesList />
         </details>
       </section>
