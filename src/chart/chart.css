@@ -11,9 +11,8 @@
 
 .chart-frame {
   background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
-  padding: 8px 4px 4px;
+  border-radius: var(--r-panel);
+  padding: 12px 6px 6px;
 }
 
 .chart-frame .empty {
@@ -51,14 +50,15 @@
 .chart-line {
   fill: none;
   stroke: var(--c-accent);
-  stroke-width: 2;
+  stroke-width: 2.5;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .chart-points circle {
   fill: var(--c-accent);
   stroke: var(--c-surface);
-  stroke-width: 1.2;
+  stroke-width: 1.5;
 }
 
 .chart-y-labels text,

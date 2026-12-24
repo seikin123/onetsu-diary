@@ -1,17 +1,43 @@
-/* 色と大きさの変数。画面だけの見た目（chart.css、sheet.css）も、この変数を使う */
+/*
+ * 色と大きさの変数。画面だけの見た目（chart.css、sheet.css）も、この変数を使う。
+ *
+ * 配色は「ほっぺ」。眠っている子の、ほんのり赤いほっぺの色から決めた。
+ * 地はうすいピンク、文字はぶどう色、押す所はみるく。
+ * 色は、入れた値の大きさでは変えない（熱の高さで色を変えない）。
+ * ミント（うすい緑）は、「記録した」「いま」の印にだけ使う。
+ */
 :root {
-  --c-bg: #f3f5f4;
-  --c-surface: #ffffff;
-  --c-ink: #1b2a31;
-  --c-muted: #586970;
-  --c-line: #d3dbda;
-  --c-accent: #0d6f68;
-  --c-on-accent: #ffffff;
-  --c-danger: #c5362b;
-  --c-soft: #eef3f2;
-  --radius: 10px;
+  --c-bg: #fde6ec; /* うすいピンク（地） */
+  --c-surface: #fffdfb; /* みるく（押す所、紙） */
+  --c-ink: #45223f; /* ぶどう色（文字） */
+  --c-muted: #734a68; /* うすいぶどう色（控えめな文字） */
+  --c-line: #f6cdd8; /* うすい線（区切り） */
+  --c-line-strong: #b9758f; /* 入力欄のふち */
+  --c-edge: #ee9db5; /* 濃いピンク（ボタンのふち、キーの下の厚み） */
+  --c-accent: #6b2a5b; /* 選んだ所、主なボタン */
+  --c-on-accent: #fff8f3;
+  --c-soft: #f9cbd8; /* 押している間、下のタブの印 */
+  --c-mark: #cff3e4; /* ミント（記録した、いま） */
+  --c-mark-line: #6cc9a6;
+  --c-mark-ink: #17694e;
+  --c-danger: #b3362c;
+
+  /* 丸さは、役割ごとに変える */
+  --r-key: 20px; /* 数字のキー */
+  --r-panel: 22px; /* まとまり（カード、一覧、グラフの枠） */
+  --r-field: 14px; /* 入力欄、知らせ */
+  --r-pill: 999px; /* ボタン、選ぶ所 */
+  --radius: var(--r-field);
   --tap: 44px;
-  --font: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+
+  /* 文字は、端末に入っている丸ゴシックを使う（外から読み込まない） */
+  --font:
+    'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'ヒラギノ丸ゴ ProN W4', 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Kosugi Maru',
+    'BIZ UDPGothic', 'Noto Sans JP', system-ui, sans-serif;
+  /* 数字は、丸くて太い字（体温の表示、キー、時刻） */
+  --font-num:
+    ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', 'Zen Maru Gothic', 'M PLUS Rounded 1c', system-ui,
+    sans-serif;
 }
 
 *,
@@ -41,6 +67,11 @@ ul {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-weight: 400;
+}
+
 ul {
   padding: 0;
   list-style: none;
@@ -55,6 +86,7 @@ input {
 button {
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button:disabled {
@@ -63,7 +95,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-accent);
+  outline: 3px solid var(--c-accent);
   outline-offset: 2px;
 }
 
@@ -91,9 +123,23 @@ button:disabled {
 }
 
 .empty {
-  padding: 32px 8px;
+  padding: 28px 8px;
   color: var(--c-muted);
   text-align: center;
+}
+
+/* 記録がまだ無いとき。おでこに冷却シートを貼って眠る子 */
+.empty::before,
+.mascot {
+  display: block;
+  background: url('./assets/mascot.svg') center / contain no-repeat;
+  content: '';
+}
+
+.empty::before {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 10px;
 }
 
 .visually-hidden {
@@ -112,26 +158,39 @@ button:disabled {
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
-  padding: 6px 14px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  padding: 6px 16px;
+  border: 2px solid var(--c-edge);
+  border-radius: var(--r-pill);
   background: var(--c-surface);
   color: var(--c-ink);
   line-height: 1.3;
   text-align: center;
 }
 
+.btn:active {
+  background: var(--c-soft);
+}
+
 .btn-primary {
   border-color: var(--c-accent);
   background: var(--c-accent);
   color: var(--c-on-accent);
-  font-weight: 600;
 }
 
+.btn-primary:active {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+}
+
+/* 文字だけのボタン。濃いピンクの下線で、押せることを示す */
 .btn-quiet {
   border-color: transparent;
   background: transparent;
-  color: var(--c-accent);
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--c-edge);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .btn-danger {
@@ -141,39 +200,36 @@ button:disabled {
 
 .btn-danger-text {
   color: var(--c-danger);
+  text-decoration-color: currentColor;
 }
 
 .btn-large {
-  min-height: 52px;
+  min-height: 56px;
   font-size: 18px;
 }
 
 /* 切り替え（どれか 1 つを選ぶ）。選ばれているボタンに aria-pressed="true" を付ける */
 .seg {
   display: inline-flex;
-  overflow: hidden;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  gap: 3px;
+  padding: 3px;
+  border: 2px solid var(--c-edge);
+  border-radius: var(--r-pill);
   background: var(--c-surface);
 }
 
 .seg > button {
   min-width: 64px;
   min-height: var(--tap);
-  padding: 6px 14px;
+  padding: 6px 16px;
   border: 0;
-  border-left: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
   background: transparent;
-}
-
-.seg > button:first-child {
-  border-left: 0;
 }
 
 .seg > button[aria-pressed='true'] {
   background: var(--c-accent);
   color: var(--c-on-accent);
-  font-weight: 600;
 }
 
 /* 欄の中に置く切り替えは、横いっぱいに広げない */
@@ -185,17 +241,19 @@ button:disabled {
 
 .alert,
 .info {
-  padding: 8px 12px;
-  border: 1px solid var(--c-danger);
-  border-radius: var(--radius);
+  padding: 8px 14px;
+  border: 2px solid var(--c-danger);
+  border-radius: var(--r-field);
   background: var(--c-surface);
   color: var(--c-danger);
   font-size: 14px;
 }
 
+/* うまくいった知らせは、ミント */
 .info {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
+  border-color: var(--c-mark-line);
+  background: var(--c-mark);
+  color: var(--c-mark-ink);
 }
 
 .alert-top {
@@ -208,7 +266,7 @@ button:disabled {
   gap: 8px;
   align-items: flex-start;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: 2px solid var(--c-edge);
   background: var(--c-soft);
   font-size: 14px;
 }
@@ -218,17 +276,17 @@ button:disabled {
 .child-tabs {
   display: flex;
   gap: 8px;
-  padding: 8px 16px 0;
+  padding: 10px 16px 0;
 }
 
 .child-tab {
   flex: 0 1 auto;
   min-width: var(--tap);
   min-height: var(--tap);
-  padding: 6px 14px;
+  padding: 6px 16px;
   overflow: hidden;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
+  border: 2px solid var(--c-edge);
+  border-radius: var(--r-pill);
   background: var(--c-surface);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -238,13 +296,15 @@ button:disabled {
   border-color: var(--c-accent);
   background: var(--c-accent);
   color: var(--c-on-accent);
-  font-weight: 600;
 }
 
+/* 「＋」は、これから足す所なので点線 */
 .child-tab-add {
   flex: 0 0 var(--tap);
   padding: 0;
-  color: var(--c-accent);
+  border-style: dashed;
+  background: transparent;
+  color: var(--c-ink);
 }
 
 .tab-bar {
@@ -254,49 +314,95 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
-  border-top: 1px solid var(--c-line);
+  border-top: 2px solid var(--c-line);
   background: var(--c-surface);
 }
 
 .tab {
-  min-height: 52px;
-  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 5px 2px 4px;
   border: 0;
-  border-top: 3px solid transparent;
   background: transparent;
   color: var(--c-muted);
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.tab-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 26px;
+  border-radius: var(--r-pill);
+}
+
+.tab-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-icon .tab-icon-dot {
+  fill: currentColor;
+  stroke: none;
 }
 
 .tab[aria-current='page'] {
-  border-top-color: var(--c-accent);
-  color: var(--c-accent);
-  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.tab[aria-current='page'] .tab-icon {
+  background: var(--c-soft);
 }
 
 /* ── S0 はじめての案内、S5 設定 ─────────── */
 
+.onboarding {
+  gap: 14px;
+}
+
+.mascot {
+  width: 128px;
+  height: 128px;
+  margin: 12px auto 0;
+}
+
 .app-title {
-  font-size: 22px;
+  font-size: 26px;
+  line-height: 1.3;
 }
 
 .lead {
   font-size: 17px;
 }
 
+.onboarding .app-title,
+.onboarding .lead {
+  text-align: center;
+  text-wrap: balance;
+}
+
 .card {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  padding: 16px 18px;
+  border-radius: var(--r-panel);
   background: var(--c-surface);
 }
 
 .card-title {
-  font-size: 15px;
-  color: var(--c-muted);
+  font-size: 18px;
+  line-height: 1.4;
 }
 
 .card-help,
@@ -314,6 +420,10 @@ button:disabled {
   font-size: 15px;
 }
 
+.notes li::marker {
+  color: var(--c-edge);
+}
+
 .steps {
   display: flex;
   flex-direction: column;
@@ -325,7 +435,7 @@ button:disabled {
   display: flex;
   align-items: center;
   min-height: var(--tap);
-  color: var(--c-accent);
+  color: var(--c-ink);
   cursor: pointer;
   list-style: none;
 }
@@ -353,14 +463,17 @@ button:disabled {
   display: flex;
   gap: 4px;
   align-items: center;
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: 2px dotted var(--c-line);
+}
+
+.child-row:last-child {
+  border-bottom: 0;
 }
 
 .child-name {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-weight: 600;
 }
 
 .child-row .btn {
@@ -388,6 +501,10 @@ button:disabled {
 
 /* ── S1 入力 ────────────────────────────── */
 
+.input-screen {
+  gap: 10px;
+}
+
 .time-row {
   display: flex;
   gap: 8px;
@@ -404,21 +521,22 @@ button:disabled {
 }
 
 .time-tag {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--c-soft);
-  color: var(--c-accent);
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-mark);
+  color: var(--c-mark-ink);
   font-size: 13px;
 }
 
+/* 体温の表示。体温計の窓 */
 .temp-box {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   align-items: center;
-  padding: 10px 12px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  padding: 8px 12px 10px;
+  border: 2px solid var(--c-line);
+  border-radius: 28px;
   background: var(--c-surface);
 }
 
@@ -430,16 +548,22 @@ button:disabled {
 
 .temp-display {
   min-width: 3.2em;
-  font-size: 52px;
-  font-weight: 600;
+  font-family: var(--font-num);
+  font-size: 60px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1.05;
   text-align: center;
+}
+
+/* まだ何も入れていないときの「--.-」は、控えめに出す */
+.temp-display-empty {
+  color: var(--c-edge);
 }
 
 .temp-unit {
   color: var(--c-muted);
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .temp-hint {
@@ -447,28 +571,40 @@ button:disabled {
   font-size: 14px;
 }
 
+/* 数字のキー。下に濃いピンクの厚みがあり、押すと沈む */
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 12px 10px;
+  padding-bottom: 5px;
 }
 
 .key {
-  min-height: 60px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  min-height: 58px;
+  border: 0;
+  border-radius: var(--r-key);
   background: var(--c-surface);
-  font-size: 26px;
+  box-shadow: 0 5px 0 var(--c-edge);
+  font-family: var(--font-num);
+  font-size: 30px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out;
 }
 
 .key:active {
-  background: var(--c-soft);
+  box-shadow: 0 1px 0 var(--c-edge);
+  transform: translateY(4px);
 }
 
 .key-quiet {
-  background: transparent;
-  color: var(--c-muted);
+  background: var(--c-soft);
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 400;
 }
 
 .input-actions {
@@ -477,13 +613,29 @@ button:disabled {
   gap: 8px;
 }
 
+/* 直前の記録。冷却シートを「ぺたっ」と貼る */
 .last-record {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 12px 4px;
-  border-radius: var(--radius);
-  background: var(--c-soft);
+  padding: 10px 14px 4px;
+  border: 2px solid var(--c-mark-line);
+  border-radius: 18px;
+  background: var(--c-mark);
+  transform-origin: 50% 0;
+  animation: peta 240ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes peta {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96) rotate(-1deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .last-record-text {
@@ -496,28 +648,32 @@ button:disabled {
   justify-content: flex-end;
 }
 
+.last-record .btn-quiet {
+  text-decoration-color: var(--c-mark-ink);
+}
+
 /* ── S2 記録 ────────────────────────────── */
 
 .day-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .day-heading {
+  padding-left: 6px;
   color: var(--c-muted);
   font-size: 15px;
 }
 
 .record-list {
   overflow: hidden;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  border-radius: var(--r-panel);
   background: var(--c-surface);
 }
 
 .record-list > li + li {
-  border-top: 1px solid var(--c-line);
+  border-top: 2px dotted var(--c-line);
 }
 
 .record-row {
@@ -525,11 +681,15 @@ button:disabled {
   gap: 10px;
   align-items: center;
   width: 100%;
-  min-height: 52px;
-  padding: 8px 12px;
+  min-height: 54px;
+  padding: 8px 14px;
   border: 0;
   background: transparent;
   text-align: left;
+}
+
+.record-row:active {
+  background: var(--c-soft);
 }
 
 .record-time {
@@ -548,15 +708,16 @@ button:disabled {
 }
 
 .record-temp {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .record-symptom {
-  padding: 0 8px;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-bg);
   font-size: 14px;
 }
 
@@ -580,7 +741,7 @@ button:disabled {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgb(27 42 49 / 0.45);
+  background: rgb(69 34 63 / 0.5);
 }
 
 .overlay-center {
@@ -596,10 +757,10 @@ button:disabled {
   max-width: 480px;
   max-height: 92vh;
   max-height: 92dvh;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 16px 16px 0 0;
+  border-radius: 28px 28px 0 0;
   background: var(--c-surface);
 }
 
@@ -610,11 +771,11 @@ button:disabled {
 .overlay-center .bottom-sheet {
   max-width: 400px;
   padding-bottom: 16px;
-  border-radius: 16px;
+  border-radius: 28px;
 }
 
 .bottom-sheet-title {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .bottom-sheet-actions {
@@ -655,10 +816,10 @@ button:disabled {
   width: 100%;
   min-width: 0;
   min-height: var(--tap);
-  padding: 6px 10px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
-  background: var(--c-surface);
+  padding: 6px 12px;
+  border: 2px solid var(--c-line-strong);
+  border-radius: var(--r-field);
+  background: #ffffff;
   font-size: 16px;
 }
 
@@ -694,9 +855,9 @@ button:disabled {
 
 .chip {
   min-height: var(--tap);
-  padding: 6px 14px;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
+  padding: 6px 16px;
+  border: 2px solid var(--c-edge);
+  border-radius: var(--r-pill);
   background: var(--c-surface);
 }
 
@@ -704,5 +865,14 @@ button:disabled {
   border-color: var(--c-accent);
   background: var(--c-accent);
   color: var(--c-on-accent);
-  font-weight: 600;
+}
+
+/* ── 動きを減らす設定の人には、動かさない ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .key,
+  .last-record {
+    transition: none;
+    animation: none;
+  }
 }

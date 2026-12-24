@@ -177,7 +177,7 @@ export function InputScreen({ app, error, onError, customAt, onCustomAtChange }:
 
       <div className="temp-box">
         <p className="temp-line">
-          <span className="temp-display" data-testid="temp-display">
+          <span className={digits === '' ? 'temp-display temp-display-empty' : 'temp-display'} data-testid="temp-display">
             {formatDigits(digits)}
           </span>
           <span className="temp-unit">℃</span>
@@ -203,7 +203,7 @@ export function InputScreen({ app, error, onError, customAt, onCustomAtChange }:
       </div>
 
       {last !== null && (
-        <div className="last-record">
+        <div key={last.id} className="last-record">
           <p className="last-record-text" data-testid="last-record">
             {`✓ ${i1Recorded(last)}`}
           </p>

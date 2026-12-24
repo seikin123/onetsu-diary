@@ -10,6 +10,7 @@ interface OnboardingScreenProps {
 export function OnboardingScreen({ onStart }: OnboardingScreenProps) {
   return (
     <div className="screen onboarding">
+      <div className="mascot" aria-hidden="true" />
       <h1 className="app-title">{APP_NAME}</h1>
       <p className="lead">子どもの熱を記録して、受診で見せる 1 枚にします。</p>
 

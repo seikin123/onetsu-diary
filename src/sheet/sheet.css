@@ -17,9 +17,10 @@
 
 /* 見本。印刷される 1 枚を、そのまま縮めたもの */
 .sheet-preview {
+  overflow: hidden;
   background: #ffffff;
-  border: 1px solid var(--c-line);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+  border: 2px solid var(--c-line);
+  border-radius: 6px;
 }
 
 .sheet-preview svg {
@@ -86,8 +87,9 @@
 
   /* 1 枚の絵は紙の幅いっぱい（幅 100% は上の指定のまま）。A4 と同じ比なので、高さは 1 ページに収まる */
   .sheet-preview {
+    overflow: visible;
     border: 0;
-    box-shadow: none;
+    border-radius: 0;
     break-inside: avoid;
   }
 }
